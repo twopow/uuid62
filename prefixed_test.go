@@ -79,6 +79,37 @@ func TestPrefixedOrdered(t *testing.T) {
 	}
 }
 
+func TestPrefixedMethodNew(t *testing.T) {
+	var zero CustomerID
+	id := zero.New()
+	if id.IsNil() {
+		t.Error("New() returned nil UUID")
+	}
+	if !strings.HasPrefix(id.String(), "cus_") {
+		t.Errorf("got %q, want cus_ prefix", id.String())
+	}
+	// Two calls should produce distinct values
+	a, b := zero.New(), zero.New()
+	if a == b {
+		t.Error("New() returned the same value twice")
+	}
+}
+
+func TestPrefixedMethodNewOrdered(t *testing.T) {
+	var zero EventID
+	id := zero.NewOrdered()
+	if id.IsNil() {
+		t.Error("NewOrdered() returned nil UUID")
+	}
+	if !strings.HasPrefix(id.String(), "evt_") {
+		t.Errorf("got %q, want evt_ prefix", id.String())
+	}
+	// v7 bits
+	if id[6]>>4 != 0x7 {
+		t.Errorf("version nibble = %x, want 7", id[6]>>4)
+	}
+}
+
 func TestPrefixedJSON(t *testing.T) {
 	type wrapper struct {
 		ID CustomerID `json:"id"`

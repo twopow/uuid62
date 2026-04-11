@@ -77,6 +77,14 @@ func MustParsePrefixed[P Prefixer](s string) Prefixed[P] {
 // Methods
 // ---------------------------------------------------------------------------
 
+// New returns a random (version 4) prefixed UUID of the same type.
+// The receiver value is ignored; only its type is used.
+func (Prefixed[P]) New() Prefixed[P] { return NewPrefixed[P]() }
+
+// NewOrdered returns a time-ordered (version 7) prefixed UUID of the same type.
+// The receiver value is ignored; only its type is used.
+func (Prefixed[P]) NewOrdered() Prefixed[P] { return NewOrderedPrefixed[P]() }
+
 // String returns the prefixed base62 form (e.g. "cus_032vbBwxOxoi5h6hiPCfPW").
 func (id Prefixed[P]) String() string {
 	return prefix[P]() + "_" + UUID(id).String()
